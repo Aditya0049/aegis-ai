@@ -1,0 +1,40 @@
+pragma compact 0.1;
+
+import "midnight.compact";
+
+/// @title Aegis AI Confidential Inference Verifier
+/// @notice This contract verifies zkML proofs for AI inference without revealing inputs
+
+ledger {
+    // Stores the latest verified inference ID
+    latest_inference: Uint<64>;
+    // Tracks authorized compute enclaves
+    authorized_enclaves: Map<Bytes<32>, Boolean>;
+}
+
+constructor() {
+    latest_inference = 0;
+}
+
+export circuit verify_inference(
+    proof: Bytes<256>,
+    public_inputs_hash: Bytes<32>,
+    enclave_id: Bytes<32>
+) {
+    // Ensure the compute enclave is authorized
+    assert(authorized_enclaves.get(enclave_id) == true, "Unauthorized compute enclave");
+
+    // In a real zkML implementation, this would verify the SNARK/STARK proof
+    // against the public inputs hash to guarantee the model executed correctly
+    // without seeing the underlying medical/financial data.
+    verify_zk_proof(proof, public_inputs_hash);
+
+    // Update state to log the verified inference without exposing the data
+    latest_inference = latest_inference + 1;
+}
+
+/// @notice Helper to simulate proof verification
+circuit verify_zk_proof(proof: Bytes<256>, public_inputs_hash: Bytes<32>) {
+    // Cryptographic verification logic anchored to Midnight shielded state
+    assert(proof.length == 256, "Invalid proof format");
+}

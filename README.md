@@ -1,36 +1,64 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🛡️ Aegis AI | Midnight Hackathon
 
-## Getting Started
+> **Confidential AI inference powered by zkML and the Midnight Network.**
 
-First, run the development server:
+## 🌟 The Problem
+Artificial Intelligence is revolutionizing every industry, but it fundamentally clashes with data privacy. Today, utilizing powerful AI models requires handing over highly sensitive personal data—whether it's financial records or medical histories—to centralized servers. 
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+**We shouldn't have to choose between capability and confidentiality.**
+
+## 💡 The Solution: Aegis AI
+Aegis AI is a confidential AI inference platform built on the Midnight network. It allows users to run AI models on their personal data without ever exposing that data to the model provider, the network nodes, or the public ledger.
+
+By utilizing **Zero-Knowledge Machine Learning (zkML)** integrated with Midnight's **shielded smart contracts**, Aegis AI guarantees the integrity of the AI response while keeping the inputs absolutely private.
+
+## 🏗️ Architecture & Data Flow
+
+```mermaid
+sequenceDiagram
+    participant User
+    participant Local Client
+    participant zkML Circuit
+    participant Midnight Network
+    
+    User->>Local Client: Inputs sensitive medical data
+    Local Client->>Local Client: Encrypts payload
+    Local Client->>zkML Circuit: Runs AI model on encrypted data
+    zkML Circuit-->>Local Client: Generates cryptographic proof (π) and Output
+    Local Client->>Midnight Network: Submits proof (π) to Compact Contract
+    Midnight Network->>Midnight Network: Verifies proof in shielded state
+    Midnight Network-->>Local Client: Returns Verification Receipt
+    Local Client->>User: Displays verified AI analysis
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## ⚙️ Built With
+*   **Frontend:** Next.js (App Router), React, Tailwind CSS v4, Framer Motion
+*   **Smart Contracts:** Midnight Compact Language
+*   **Cryptography:** Zero-Knowledge Proofs (Simulation for demo purposes)
+*   **Deployment:** Vercel
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🚀 Getting Started
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+To run the Aegis AI local simulation:
 
-## Learn More
+```bash
+# Clone the repository
+git clone https://github.com/Aditya0049/aegis-ai.git
 
-To learn more about Next.js, take a look at the following resources:
+# Install dependencies
+cd aegis-ai
+npm install
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+# Start the development server
+npm run dev
+```
+Open [http://localhost:3000](http://localhost:3000) to view the application.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 📁 Repository Structure
+*   `/src/app`: Contains the Next.js frontend application and UI components.
+*   `/contracts`: Contains the Midnight `Compact` smart contract logic for verifying the zkML proofs (mocked for hackathon constraints).
 
-## Deploy on Vercel
+## 🔮 Business Value & Vision
+Aegis AI unlocks massive enterprise value for highly regulated industries like **Healthcare** and **Finance**. By proving compliance and execution without exposing raw data, institutions can leverage AI without violating HIPAA or financial privacy laws. 
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Our long-term vision is to expand Aegis AI into a decentralized marketplace where researchers can train models on encrypted, crowdsourced data.
